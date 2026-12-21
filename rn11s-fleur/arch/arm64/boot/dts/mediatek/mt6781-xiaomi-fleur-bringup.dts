@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+#include "mt6781-bringup.dtsi"
+
+/ {
+	model = "Xiaomi Redmi Note 11S (fleur) bring-up";
+	compatible = "xiaomi,fleur", "mediatek,mt6781";
+
+	chosen {
+		stdout-path = "serial0:921600n8";
+		/*
+		 * For first serial experiments, pass an explicit earlycon on the
+		 * kernel command line if the bootloader allows it:
+		 * earlycon=uart8250,mmio32,0x11002000,921600n8
+		 */
+	};
+};
+
+&uart0 {
+	status = "okay";
+};
