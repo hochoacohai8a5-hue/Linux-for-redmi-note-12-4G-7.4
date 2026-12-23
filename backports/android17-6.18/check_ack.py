@@ -11,7 +11,7 @@ def main():
     args=parser.parse_args()
     src=args.common.resolve()
     patches=sorted((HERE/'patches').glob('*.patch'))
-    if len(patches)!=5:parser.error('missing or unexpected patch')
+    if len(patches)!=6:parser.error('missing or unexpected patch')
     r=subprocess.run(['git','-C',str(src),'rev-parse','HEAD'],text=True,capture_output=True)
     head=r.stdout.strip()
     print('Git HEAD',head or '(source subset)')
