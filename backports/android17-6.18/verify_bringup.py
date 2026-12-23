@@ -38,13 +38,17 @@ def digest(file):
     print(hashlib.sha256(file.read_bytes()).hexdigest(), file.name, file.stat().st_size)
 
 
-def check_config(out):
+def check_config(out, dwarf):
     cfg = dict(re.findall(r'^(CONFIG_\w+)=(.+)$', (out/'.config').read_text(), re.M))
-    fragment = (HERE/'sm6225-bringup.config').read_text()
     expected = {'CONFIG_'+key: 'y' for key in BASE}
-    expected.update(re.findall(r'^(CONFIG_\w+)=(.+)$', fragment, re.M))
-    for name in re.findall(r'^# (CONFIG_\w+) is not set$', fragment, re.M):
-        expected[name] = 'n'
+    fragments = ['sm6225-bringup.config']
+    if dwarf:
+        fragments.append('dwarf.config')
+    for name in fragments:
+        fragment = (HERE/name).read_text()
+        expected.update(re.findall(r'^(CONFIG_\w+)=(.+)$', fragment, re.M))
+        for opt in re.findall(r'^# (CONFIG_\w+) is not set$', fragment, re.M):
+            expected[opt] = 'n'
     errors = [f"{k} want {v} got {cfg.get(k,'unset')}" for k,v in expected.items()
               if cfg.get(k, 'n') != v]
     require(not errors, '\n'.join(errors))
@@ -85,6 +89,10 @@ def check_board(file, board, board_id):
     core = usb+'/usb@4e00000'
     eq(usb, 'status', 'okay')
     eq(phy, 'status', 'okay')
+    eq(phy, 'clock-names', 'cfg_ahb ref')
+    rpm = '/remoteproc/glink-edge/rpm-requests/regulators/'
+    for supply, rail in [('vdda-pll','l4'), ('vdda18','l12'), ('vdda33','l15')]:
+        eq(phy, supply+'-supply', prop(rpm+rail, 'phandle', 'x'), 'x')
     eq(core, 'phys', prop(phy, 'phandle', 'x'), 'x')
     eq(core, 'phy-names', 'usb2-phy')
     eq(core, 'dr_mode', 'peripheral')
@@ -101,13 +109,14 @@ def main():
     p.add_argument('--objects', action='store_true', help='print make targets and exit')
     p.add_argument('--config-only', action='store_true')
     p.add_argument('--image', action='store_true', help='also check the final Image and vmlinux')
+    p.add_argument('--dwarf', action='store_true', help='require DWARF5 and gendwarfksyms')
     a = p.parse_args()
     if a.objects:
         print(' '.join(OBJECTS))
         return
     if not a.out:
         p.error("need the Kbuild output directory")
-    check_config(a.out)
+    check_config(a.out, a.dwarf)
     if a.config_only:
         return
     for path in OBJECTS:
@@ -133,6 +142,20 @@ def main():
             require(re.search(r' \w '+sym+r'(\.\S+)?$',symbols,re.M), 'missing symbol '+sym)
         print('Image PASS, text_offset', hex(offset), 'image_size',hex(size), 'flags',hex(flags))
         digest(image)
+        versions = a.out/'vmlinux.symvers'
+        rows = [line.split() for line in versions.read_text().splitlines()]
+        require(len(rows) > 0, 'empty vmlinux.symvers')
+        exports = {name: crc for crc, name, *_ in rows}
+        sample = ('cpufreq_frequency_table_verify', 'inet_rcv_saddr_equal',
+                  'inet_sk_get_local_port_range', 'inet_csk_get_port')
+        for name in sample:
+            require(name in exports, 'missing export ' + name)
+            print(name, exports[name])
+        zero = [name for name, crc in exports.items() if int(crc,16) == 0]
+        print('Zero CRC exports', len(zero), *zero)
+        if zero:
+            print('WARNING: no KMI sign-off. Do not use this Image for vendor modules.')
+            require(not a.dwarf, 'DWARF run has unversioned exports')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,24 @@
+Kconfig PASS 79 requirements including disabled options
+25712ae8c3ab0d8de9f3326f1e47c2776078e073ab616229a7648f3f30ab264c .config 245653
+74280953bde7d359a9ca3681199ca938305836aff940a5ae6a2bbbb37e3b9fa7 pinctrl-sm6225.o 70424
+3d34250a8b4b764b326b055c87221cf375d507cfd467a3b73fb67ab8ee0c0220 clk-alpha-pll.o 143624
+2996d9cc6f47236262e272abb745fa543a54014f47a2e82a5e44d9e9e8f58144 gcc-sm6225.o 104000
+416c336856e1216e7f131c00f2b85a9f499caeca4f9879526e93460464d29380 phy-qcom-qmp-ufs.o 101736
+31f5b11604308db7af6fe3696516ca075bf1fe2073a45bf6ebbda90d4705ba06 edt-ft5x06.o 79880
+1da36aebc07c367fda38a80289eaca76da14852fe78109793c6d569a90f41082 ufs-qcom.o 114264
+eae508d470bbf9e4871e37be4dba6909225c27b12e951bc4e3104fa93c4e889f ice.o 41200
+51ca6b3d44a806ce59cb87a1f127e888893cd61341480061887b7bcde2888c36 dwc3-qcom-legacy.o 52536
+a8905ddeb8b640899483052e154be6791e988ffb8792fa26450a27dbcef70eb9 sm6115.o 33704
+ELF PASS 9 AArch64 objects
+tapas DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2bdd0cc08596a3a2db2c720d7df4ddb45af682cc95bdf1e59ae705417005e357 sm6225-xiaomi-tapas-ram.dtb 64782
+topaz DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2b30327acb2342566a141028b0f963bfb38dc68f9e6c22e352276f5715c5dce0 sm6225-xiaomi-topaz-ram.dtb 64786
+Image PASS, text_offset 0x0 image_size 0x2460000 flags 0xa
+1c825dfadf37661bb6d60a2af35a740724ff736b58857abe4cc1179b5983b553 Image 37415424
+cpufreq_frequency_table_verify 0x00000000
+inet_rcv_saddr_equal 0x00000000
+inet_sk_get_local_port_range 0x00000000
+inet_csk_get_port 0x00000000
+Zero CRC exports 4 cpufreq_frequency_table_verify inet_rcv_saddr_equal inet_sk_get_local_port_range inet_csk_get_port
+WARNING: no KMI sign-off. Do not use this Image for vendor modules.

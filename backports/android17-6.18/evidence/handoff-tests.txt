@@ -1,0 +1,14 @@
+test_bss_reservation (__main__.Bounds.test_bss_reservation) ... ok
+test_memreserve (__main__.Bounds.test_memreserve) ... ok
+test_missing_bank (__main__.Bounds.test_missing_bank) ... ok
+test_overlap (__main__.Bounds.test_overlap) ... ok
+test_placeholder (__main__.Bounds.test_placeholder) ... ok
+test_separate_banks (__main__.Bounds.test_separate_banks) ... ok
+test_src_reservation (__main__.Bounds.test_src_reservation) ... ok
+test_truncated_input (__main__.Bounds.test_truncated_input) ... ok
+test_wrong_variant (__main__.Bounds.test_wrong_variant) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.038s
+
+OK

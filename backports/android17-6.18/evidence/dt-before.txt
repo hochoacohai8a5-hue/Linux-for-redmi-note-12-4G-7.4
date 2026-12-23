@@ -1,0 +1,128 @@
+sm6225-xiaomi-tapas-ram.dtb: pinctrl@500000 (qcom,sm6225-tlmm): qup-uart3-default-state: 'oneOf' conditional failed, one must be fixed:
+	'function' is a required property
+	'pins' is a required property
+	Unevaluated properties are not allowed ('rx-pin', 'tx-pin' were unexpected)
+	'rx-pin', 'tx-pin' do not match any of the regexes: '-pins$', '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/pinctrl/qcom,sm6225-tlmm.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdd-supply', 'vdda-phy-dpdm-supply' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clock-names:0: 'ref' was expected
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clock-names: ['cfg_ahb', 'ref'] is too long
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clocks: [[44, 17], [42, 0]] is too long
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdda18-supply' is a required property
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdda33-supply' is a required property
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-tapas-ram.dtb: mmc@4784000 (qcom,sm6225-sdhci): compatible: 'oneOf' conditional failed, one must be fixed:
+	['qcom,sm6225-sdhci', 'qcom,sdhci-msm-v5'] is too long
+	'qcom,sm6225-sdhci' is not one of ['qcom,sdhci-msm-v4']
+	'qcom,sm6225-sdhci' is not one of ['qcom,apq8084-sdhci', 'qcom,ipq4019-sdhci', 'qcom,ipq8074-sdhci', 'qcom,msm8226-sdhci', 'qcom,msm8953-sdhci', 'qcom,msm8974-sdhci', 'qcom,msm8976-sdhci', 'qcom,msm8916-sdhci', 'qcom,msm8992-sdhci', 'qcom,msm8994-sdhci', 'qcom,msm8996-sdhci', 'qcom,msm8998-sdhci']
+	'qcom,sm6225-sdhci' is not one of ['qcom,ipq5018-sdhci', 'qcom,ipq5332-sdhci', 'qcom,ipq5424-sdhci', 'qcom,ipq6018-sdhci', 'qcom,ipq9574-sdhci', 'qcom,milos-sdhci', 'qcom,qcm2290-sdhci', 'qcom,qcs404-sdhci', 'qcom,qcs615-sdhci', 'qcom,qcs8300-sdhci', 'qcom,qdu1000-sdhci', 'qcom,sa8775p-sdhci', 'qcom,sar2130p-sdhci', 'qcom,sc7180-sdhci', 'qcom,sc7280-sdhci', 'qcom,sc8280xp-sdhci', 'qcom,sdm630-sdhci', 'qcom,sdm670-sdhci', 'qcom,sdm845-sdhci', 'qcom,sdx55-sdhci', 'qcom,sdx65-sdhci', 'qcom,sdx75-sdhci', 'qcom,sm6115-sdhci', 'qcom,sm6125-sdhci', 'qcom,sm6350-sdhci', 'qcom,sm6375-sdhci', 'qcom,sm7150-sdhci', 'qcom,sm8150-sdhci', 'qcom,sm8250-sdhci', 'qcom,sm8350-sdhci', 'qcom,sm8450-sdhci', 'qcom,sm8550-sdhci', 'qcom,sm8650-sdhci', 'qcom,x1e80100-sdhci']
+	'qcom,sdhci-msm-v4' was expected
+	from schema $id: http://devicetree.org/schemas/mmc/sdhci-msm.yaml
+sm6225-xiaomi-tapas-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clock-names:7: 'ice_core_clk' was expected
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-tapas-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clock-names: ['core_clk', 'bus_aggr_clk', 'iface_clk', 'core_clk_unipro', 'ref_clk', 'tx_lane0_sync_clk', 'rx_lane0_sync_clk', 'rx_lane1_sync_clk', 'ice_core_clk'] is too long
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-tapas-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clocks: [[44, 132], [44, 128], [44, 131], [44, 141], [42, 0], [44, 140], [44, 138], [44, 139], [44, 134]] is too long
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-tapas-ram.dtb: phy@4807000 (qcom,sm6225-qmp-ufs-phy): 'vdda-phy-max-microamp', 'vdda-pll-max-microamp' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+sm6225-xiaomi-tapas-ram.dtb: iommu@59a0000 (qcom,sm6115-smmu-500): clock-names: ['mem', 'hlos', 'iface', 'ahb'] is too long
+	from schema $id: http://devicetree.org/schemas/iommu/arm,smmu.yaml
+sm6225-xiaomi-tapas-ram.dtb: iommu@59a0000 (qcom,sm6115-smmu-500): clocks: [[44, 90], [81, 14], [44, 91], [81, 3]] is too long
+	from schema $id: http://devicetree.org/schemas/iommu/arm,smmu.yaml
+sm6225-xiaomi-tapas-ram.dtb: sram@c100000 (qcom,sm6115-imem): 'boot_stats@6b0', 'diag_dload@c8', 'dload_type@1c', 'kaslr_offset@6d0', 'mem_dump_table@10', 'modem-tables-sram@23000', 'pil@94c', 'restart_reason@65c' do not match any of the regexes: '^pil-reloc@[0-9a-f]+$', '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-tapas-ram.dtb: sram@c100000 (qcom,sm6115-imem): compatible:1: 'syscon' was expected
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-tapas-ram.dtb: sram@c100000 (qcom,sm6115-imem): compatible: ['qcom,sm6115-imem', 'mmio-sram'] is too short
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-tapas-ram.dtb: ipa@5800000 (qcom,sc7180-ipa): 'sram' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/net/qcom,ipa.yaml
+sm6225-xiaomi-tapas-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): 'clock' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/net/wireless/qcom,ath10k.yaml
+sm6225-xiaomi-tapas-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): 'clocks' is a dependency of 'clock-names'
+	from schema $id: http://devicetree.org/schemas/clock/clock.yaml
+sm6225-xiaomi-tapas-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): clock: b'\x00\x00\x00*\x00\x00\x00\x10' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+sm6225-xiaomi-tapas-ram.dtb: cci@5c1b000 (qcom,sm6225-cci): compatible: 'oneOf' conditional failed, one must be fixed:
+	['qcom,sm6225-cci', 'qcom,msm8996-cci'] is too long
+	'qcom,sm6225-cci' is not one of ['qcom,msm8226-cci', 'qcom,msm8974-cci', 'qcom,msm8996-cci']
+	'qcom,sm6225-cci' is not one of ['qcom,msm8916-cci']
+	'qcom,sm6225-cci' is not one of ['qcom,qcm2290-cci', 'qcom,sa8775p-cci', 'qcom,sc7280-cci', 'qcom,sc8280xp-cci', 'qcom,sdm670-cci', 'qcom,sdm845-cci', 'qcom,sm6350-cci', 'qcom,sm8250-cci', 'qcom,sm8450-cci', 'qcom,sm8550-cci', 'qcom,sm8650-cci', 'qcom,x1e80100-cci']
+	'qcom,msm8226-cci' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/qcom,i2c-cci.yaml
+sm6225-xiaomi-tapas-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): compatible:0: 'qcom,qcm2290-venus' was expected
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml
+sm6225-xiaomi-tapas-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): compatible: ['qcom,sm6225-venus', 'qcom,qcm2290-venus'] is too long
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml
+sm6225-xiaomi-tapas-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): iommus: [[48, 2144, 0], [48, 2176, 0]] is too short
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml
+sm6225-xiaomi-topaz-ram.dtb: pinctrl@500000 (qcom,sm6225-tlmm): qup-uart3-default-state: 'oneOf' conditional failed, one must be fixed:
+	'function' is a required property
+	'pins' is a required property
+	Unevaluated properties are not allowed ('rx-pin', 'tx-pin' were unexpected)
+	'rx-pin', 'tx-pin' do not match any of the regexes: '-pins$', '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/pinctrl/qcom,sm6225-tlmm.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdd-supply', 'vdda-phy-dpdm-supply' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clock-names:0: 'ref' was expected
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clock-names: ['cfg_ahb', 'ref'] is too long
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): clocks: [[44, 17], [42, 0]] is too long
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdda18-supply' is a required property
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@1613000 (qcom,sm6375-usb-hs-phy): 'vdda33-supply' is a required property
+	from schema $id: http://devicetree.org/schemas/phy/qcom,usb-snps-femto-v2.yaml
+sm6225-xiaomi-topaz-ram.dtb: mmc@4784000 (qcom,sm6225-sdhci): compatible: 'oneOf' conditional failed, one must be fixed:
+	['qcom,sm6225-sdhci', 'qcom,sdhci-msm-v5'] is too long
+	'qcom,sm6225-sdhci' is not one of ['qcom,sdhci-msm-v4']
+	'qcom,sm6225-sdhci' is not one of ['qcom,apq8084-sdhci', 'qcom,ipq4019-sdhci', 'qcom,ipq8074-sdhci', 'qcom,msm8226-sdhci', 'qcom,msm8953-sdhci', 'qcom,msm8974-sdhci', 'qcom,msm8976-sdhci', 'qcom,msm8916-sdhci', 'qcom,msm8992-sdhci', 'qcom,msm8994-sdhci', 'qcom,msm8996-sdhci', 'qcom,msm8998-sdhci']
+	'qcom,sm6225-sdhci' is not one of ['qcom,ipq5018-sdhci', 'qcom,ipq5332-sdhci', 'qcom,ipq5424-sdhci', 'qcom,ipq6018-sdhci', 'qcom,ipq9574-sdhci', 'qcom,milos-sdhci', 'qcom,qcm2290-sdhci', 'qcom,qcs404-sdhci', 'qcom,qcs615-sdhci', 'qcom,qcs8300-sdhci', 'qcom,qdu1000-sdhci', 'qcom,sa8775p-sdhci', 'qcom,sar2130p-sdhci', 'qcom,sc7180-sdhci', 'qcom,sc7280-sdhci', 'qcom,sc8280xp-sdhci', 'qcom,sdm630-sdhci', 'qcom,sdm670-sdhci', 'qcom,sdm845-sdhci', 'qcom,sdx55-sdhci', 'qcom,sdx65-sdhci', 'qcom,sdx75-sdhci', 'qcom,sm6115-sdhci', 'qcom,sm6125-sdhci', 'qcom,sm6350-sdhci', 'qcom,sm6375-sdhci', 'qcom,sm7150-sdhci', 'qcom,sm8150-sdhci', 'qcom,sm8250-sdhci', 'qcom,sm8350-sdhci', 'qcom,sm8450-sdhci', 'qcom,sm8550-sdhci', 'qcom,sm8650-sdhci', 'qcom,x1e80100-sdhci']
+	'qcom,sdhci-msm-v4' was expected
+	from schema $id: http://devicetree.org/schemas/mmc/sdhci-msm.yaml
+sm6225-xiaomi-topaz-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clock-names:7: 'ice_core_clk' was expected
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-topaz-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clock-names: ['core_clk', 'bus_aggr_clk', 'iface_clk', 'core_clk_unipro', 'ref_clk', 'tx_lane0_sync_clk', 'rx_lane0_sync_clk', 'rx_lane1_sync_clk', 'ice_core_clk'] is too long
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-topaz-ram.dtb: ufshc@4804000 (qcom,sm6115-ufshc): clocks: [[44, 132], [44, 128], [44, 131], [44, 141], [42, 0], [44, 140], [44, 138], [44, 139], [44, 134]] is too long
+	from schema $id: http://devicetree.org/schemas/ufs/qcom,ufs.yaml
+sm6225-xiaomi-topaz-ram.dtb: phy@4807000 (qcom,sm6225-qmp-ufs-phy): 'vdda-phy-max-microamp', 'vdda-pll-max-microamp' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+sm6225-xiaomi-topaz-ram.dtb: iommu@59a0000 (qcom,sm6115-smmu-500): clock-names: ['mem', 'hlos', 'iface', 'ahb'] is too long
+	from schema $id: http://devicetree.org/schemas/iommu/arm,smmu.yaml
+sm6225-xiaomi-topaz-ram.dtb: iommu@59a0000 (qcom,sm6115-smmu-500): clocks: [[44, 90], [81, 14], [44, 91], [81, 3]] is too long
+	from schema $id: http://devicetree.org/schemas/iommu/arm,smmu.yaml
+sm6225-xiaomi-topaz-ram.dtb: sram@c100000 (qcom,sm6115-imem): 'boot_stats@6b0', 'diag_dload@c8', 'dload_type@1c', 'kaslr_offset@6d0', 'mem_dump_table@10', 'modem-tables-sram@23000', 'pil@94c', 'restart_reason@65c' do not match any of the regexes: '^pil-reloc@[0-9a-f]+$', '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-topaz-ram.dtb: sram@c100000 (qcom,sm6115-imem): compatible:1: 'syscon' was expected
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-topaz-ram.dtb: sram@c100000 (qcom,sm6115-imem): compatible: ['qcom,sm6115-imem', 'mmio-sram'] is too short
+	from schema $id: http://devicetree.org/schemas/sram/qcom,imem.yaml
+sm6225-xiaomi-topaz-ram.dtb: ipa@5800000 (qcom,sc7180-ipa): 'sram' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/net/qcom,ipa.yaml
+sm6225-xiaomi-topaz-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): 'clock' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/net/wireless/qcom,ath10k.yaml
+sm6225-xiaomi-topaz-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): 'clocks' is a dependency of 'clock-names'
+	from schema $id: http://devicetree.org/schemas/clock/clock.yaml
+sm6225-xiaomi-topaz-ram.dtb: wifi@c800000 (qcom,wcn3990-wifi): clock: b'\x00\x00\x00*\x00\x00\x00\x10' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
+sm6225-xiaomi-topaz-ram.dtb: cci@5c1b000 (qcom,sm6225-cci): compatible: 'oneOf' conditional failed, one must be fixed:
+	['qcom,sm6225-cci', 'qcom,msm8996-cci'] is too long
+	'qcom,sm6225-cci' is not one of ['qcom,msm8226-cci', 'qcom,msm8974-cci', 'qcom,msm8996-cci']
+	'qcom,sm6225-cci' is not one of ['qcom,msm8916-cci']
+	'qcom,sm6225-cci' is not one of ['qcom,qcm2290-cci', 'qcom,sa8775p-cci', 'qcom,sc7280-cci', 'qcom,sc8280xp-cci', 'qcom,sdm670-cci', 'qcom,sdm845-cci', 'qcom,sm6350-cci', 'qcom,sm8250-cci', 'qcom,sm8450-cci', 'qcom,sm8550-cci', 'qcom,sm8650-cci', 'qcom,x1e80100-cci']
+	'qcom,msm8226-cci' was expected
+	from schema $id: http://devicetree.org/schemas/i2c/qcom,i2c-cci.yaml
+sm6225-xiaomi-topaz-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): compatible:0: 'qcom,qcm2290-venus' was expected
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml
+sm6225-xiaomi-topaz-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): compatible: ['qcom,sm6225-venus', 'qcom,qcm2290-venus'] is too long
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml
+sm6225-xiaomi-topaz-ram.dtb: video-codec@5a00000 (qcom,sm6225-venus): iommus: [[48, 2144, 0], [48, 2176, 0]] is too short
+	from schema $id: http://devicetree.org/schemas/media/qcom,qcm2290-venus.yaml

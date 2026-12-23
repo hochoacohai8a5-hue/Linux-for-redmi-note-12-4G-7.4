@@ -2,7 +2,7 @@
 
 Nhánh chứa bộ **patch cho ACK**, thư mục gốc repo vẫn là donor Linux 7.4. Chỉ áp dụng patch trên checkout kernel/common đúng commit. Không build thư mục gốc 7.4 để kiểm tra ACK.
 
-**Đã chạy Kbuild trên ACK 6.18.39.** Sáu patch áp dụng sạch lên commit `2f3e382098ef130bec6414b2defdd53252d32848`. Script đã chạy lại trong worktree mới. Có 79 điều kiện Kconfig đạt, 9 object ELF AArch64 và hai DTB qua kiểm tra thuộc tính. Xem [log kiểm tra](evidence/kbuild-objects.txt) và [đánh giá ban đầu](tapas-ack618-audit-vi.md). Những nhận xét về năm patch chưa biên dịch trong bản đánh giá mô tả đợt đầu.
+**Đã liên kết kernel và vào PID 1 trên QEMU trực tiếp và qua shim.** Xem [kết quả và giới hạn](RESULTS.md) cùng [cách chạy lại QEMU](ram/README.md). Chưa boot điện thoại. Sáu patch áp dụng sạch lên commit `2f3e382098ef130bec6414b2defdd53252d32848`. Script đã chạy lại trong worktree mới. Có 79 điều kiện Kconfig đạt, 9 object ELF AArch64 và hai DTB qua kiểm tra thuộc tính. Xem [log kiểm tra](evidence/kbuild-objects.txt) và [đánh giá ban đầu](tapas-ack618-audit-vi.md). Những nhận xét về năm patch chưa biên dịch trong bản đánh giá mô tả đợt đầu.
 
 ### Build thử trên Linux
 
@@ -16,15 +16,15 @@ git -C "$HOME/ack618/common" checkout --detach FETCH_HEAD
 JOBS=4 bash build-smoke.sh "$HOME/ack618/common" "$HOME/ack618/test1" objects
 ```
 
-Để thử liên kết toàn bộ kernel, chọn `image` thay cho `objects` và một thư mục mới. Script tạo worktree detached ở `test1/common`, chỉ áp dụng patch ở đó, build vào `test1/out` và lưu kết quả ở `test1/objects.txt`. Giữ worktree để kiểm tra tiếp. Không tự gọi adb hoặc fastboot.
+Để liên kết toàn bộ kernel, thay `objects` bằng `image` cho bản nhẹ hoặc `dwarf-image` cho DWARF5 và gendwarfksyms. Chọn thư mục đích mới mỗi lần. Với `dwarf-image` cần thêm libdw-dev và zlib1g-dev hoặc gói tương đương. Script tạo worktree detached ở `test1/common`, chỉ áp dụng patch ở đó, build vào `test1/out` và lưu kết quả ở `test1/objects.txt`. Giữ worktree để kiểm tra tiếp. Không tự gọi adb hoặc fastboot.
 
-Đây là [Kbuild với LLVM](https://docs.kernel.org/kbuild/llvm.html) dùng `gki_defconfig` cộng [fragment](sm6225-bringup.config) trên Debian LLVM 19.1.7. Tắt Rust, DWARF và BTF trong phép thử, giữ WERROR. Một số driver Qualcomm được build thẳng vào kernel. [Toolchain ACK](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848/build.config.constants) chỉ định r596125 và Rust 1.91.1.p5. Còn cần Kleaf, kiểm tra KMI, module và thử máy. Hash object phụ thuộc đường dẫn build. Không nạp module 5.15 vào bản thử 6.18.
+Đây là [Kbuild với LLVM](https://docs.kernel.org/kbuild/llvm.html) dùng `gki_defconfig` cộng [fragment](sm6225-bringup.config) trên Debian LLVM 19.1.7. Bản nhẹ tắt Rust, DWARF và BTF, giữ WERROR. Cấu hình `dwarf-image` bật lại DWARF5. Không dùng bản nhẹ cho vendor module vì có 4 export thiếu phiên bản. Một số driver Qualcomm được build thẳng vào kernel. [Toolchain ACK](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848/build.config.constants) chỉ định r596125 và Rust 1.91.1.p5. Còn cần Kleaf, kiểm tra KMI, module và thử máy. Hash object phụ thuộc đường dẫn build. Không nạp module 5.15 vào bản thử 6.18.
 
 ### Giới hạn DTB thử trong RAM
 
 - Board ID lấy từ donor. Tapas dùng `0x20022 0`, topaz dùng `0x30022 0`, cùng MSM ID `518 0x10000`. Cần đối chiếu với từng máy. DTB chỉ khai báo USB 2.0 peripheral, không bật OTG. Cây rút gọn giữ PMIC, RPM, phím, framebuffer bàn giao và HS PHY. Tắt cả hai MMC, UFS host và UFS PHY, GPU và đường hiển thị DPU. Không đưa cấu hình sạc, camera, âm thanh, modem, NFC hay cảm ứng của board vào bài thử này.
 - **Không boot trực tiếp hai DTB.** Dung lượng trong `/memory@80000000/reg` bằng 0 chờ bootloader hoặc shim điền. Phải xác minh bản đồ RAM, vùng dành riêng và framebuffer trên đúng biến thể. [Ghi chú bring-up tapas](https://github.com/Sype0/pmos-tapas) mô tả việc ABL cấp DT vendor và trường hợp RAM 6 GB. Không suy ra bản đồ RAM của máy khác từ đó. Cần kiểm tra cả vùng Image và BSS theo [giao thức arm64](https://docs.kernel.org/arch/arm64/booting.html).
-- DTC biên dịch thành công chỉ xác nhận cây tạo được. Chưa chạy dtbs_check, chưa có kết quả probe hoặc boot SM6225. Khai báo simple-framebuffer không chứng minh panel sáng. USB peripheral chưa tạo ACM hoặc ADB. Tắt storage trong DT là một giới hạn của phép thử, chưa phải bảo đảm an toàn khi thay DT hoặc shim.
+- DTC biên dịch thành công chỉ xác nhận cây tạo được. Đã chạy dt-validate trên hai DTB. Còn 17 thông báo mỗi board. Chưa có kết quả probe hoặc boot SM6225. Khai báo simple-framebuffer không chứng minh panel sáng. USB peripheral chưa tạo ACM hoặc ADB. Tắt storage trong DT là một giới hạn của phép thử, chưa phải bảo đảm an toàn khi thay DT hoặc shim.
 
 ## Kiểm tra lại trên host Linux
 
@@ -74,7 +74,7 @@ COMMON="$HOME/tapas-ack618-clean/common"
 git -C "$COMMON" apply --check --whitespace=error-all "$KIT"/patches/*.patch
 ```
 
-Trên một worktree thử riêng ở đúng commit, sau khi review các diff, cú pháp áp dụng là `git -C "$LAB" apply --index "$KIT"/patches/*.patch` với `LAB` trỏ đến kernel/common thử nghiệm. Không chạy lên nhánh vanilla hoặc cây 7.4. Chỉ qua build GKI mặc định có thể bỏ sót toàn bộ mã chưa bật.
+Trên một worktree thử riêng ở đúng commit, sau khi review các diff, cú pháp áp dụng là `git -C "$LAB" apply --index "$KIT"/patches/*.patch` với `LAB` trỏ đến kernel/common thử nghiệm. Chỉ áp dụng trên worktree ACK thử nghiệm. Chỉ qua build GKI mặc định có thể bỏ sót toàn bộ mã chưa bật.
 
 ## Kiểm tra image offline
 
@@ -95,7 +95,7 @@ diff -ru --exclude='*.bin' --exclude='*.img' report-miui report-hyperos
 
 - `evidence/modules-5.15.csv` lưu 321 basename và dòng xuất hiện trong bốn danh sách. Không gán 321 driver phải viết mới.
 - `evidence/donor-7.4.csv` có 147 đường dẫn của GitHub compare từ merge base. Không được dùng làm danh sách đầy đủ cho backport. Patch 0005 là ví dụ khác biệt đã có ở nền 7.4.
-- `evidence/sources.tsv` ghi SHA của 47 blob ACK và 33 blob donor dùng cho phép đối chiếu. `evidence/patch-check.txt` ghi kiểm tra áp dụng và hoàn tác trên tập file đích, parse YAML và đối chiếu tên các hằng GCC. `evidence/check-subset.txt` ghi lần thử với tập con không có Git HEAD, mã 2 theo thiết kế.
-- `evidence/image-tests.txt` ghi test ảnh tổng hợp cho boot v3/v4, vendor v4 nhiều fragment, dữ liệu cắt ngắn, phân tách output và từ chối ghi đè. Chưa thử trên ROM Xiaomi thật hoặc LZ4 thực tế. Chưa chạy dt_binding_check/dtbs_check, kiểm tra KMI hay boot trên máy.
+- `evidence/sources.tsv` ghi SHA của 47 blob ACK và 33 blob donor dùng cho phép đối chiếu. `evidence/patch-check.txt` ghi kiểm tra năm patch đầu trên tập file đích, parse YAML và đối chiếu tên các hằng GCC. `evidence/check-subset.txt` ghi lần thử với tập con không có Git HEAD, mã 2 theo thiết kế.
+- `evidence/image-tests.txt` ghi test ảnh tổng hợp cho boot v3/v4, vendor v4 nhiều fragment, dữ liệu cắt ngắn, phân tách output và từ chối ghi đè. Chưa thử trên ROM Xiaomi thật hoặc LZ4 thực tế. Xem [kết quả schema](RESULTS.md) cho phạm vi đã kiểm tra. Chưa xác nhận KMI hoặc boot máy.
 
 Lịch sử phiên bản nằm ở phần đầu báo cáo. Bản phát hành nghiên cứu ngày 23/12/2026.

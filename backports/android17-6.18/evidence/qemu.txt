@@ -1,0 +1,14 @@
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+PASS direct
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS
+virt-only.bin: 39514112 bytes (kernel 37415424, in memory 38141952; dtb 7968)
+PASS shim
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS

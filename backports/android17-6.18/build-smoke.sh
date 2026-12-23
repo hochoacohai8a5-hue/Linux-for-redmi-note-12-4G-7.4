@@ -3,8 +3,8 @@
 # A clean, disposable Kbuild worktree. Never patch the input checkout.
 set -euo pipefail
 kit=$(cd -- "$(dirname -- "$0")" && pwd -P)
-if [[ $# -lt 2 || $# -gt 3 || ( ${3:-objects} != objects && ${3:-objects} != image ) ]]; then
-    echo "usage: bash build-smoke.sh /path/to/common /new/lab [objects|image]" >&2
+if [[ $# -lt 2 || $# -gt 3 || ( ${3:-objects} != objects && ${3:-objects} != image && ${3:-objects} != dwarf-image ) ]]; then
+    echo "usage: bash build-smoke.sh /path/to/common /new/lab [objects|image|dwarf-image]" >&2
     exit 2
 fi
 for tool in git python3 realpath clang ld.lld llvm-nm make fdtget sha256sum; do
@@ -31,17 +31,23 @@ mkdir "$out"
 export ARCH=arm64 LLVM=1 KBUILD_BUILD_USER=builder KBUILD_BUILD_HOST=ack-sm6225
 export KBUILD_BUILD_TIMESTAMP='2026-12-23 00:00:00 UTC'
 clang --version | head -n1
+fragments=("$kit/sm6225-bringup.config")
+check=()
+if [[ ${3:-objects} == dwarf-image ]]; then
+    fragments+=("$kit/dwarf.config")
+    check+=(--dwarf)
+fi
 bash "$common/scripts/kconfig/merge_config.sh" -m -O "$out" \
-    "$common/arch/arm64/configs/gki_defconfig" "$kit/sm6225-bringup.config"
+    "$common/arch/arm64/configs/gki_defconfig" "${fragments[@]}"
 make_args=(-C "$common" O="$out" -j"$jobs")
 make "${make_args[@]}" olddefconfig
-python3 -B "$kit/verify_bringup.py" "$out" --config-only
+python3 -B "$kit/verify_bringup.py" "$out" "${check[@]}" --config-only
 read -ra objects <<< "$(python3 -B "$kit/verify_bringup.py" --objects)"
 make "${make_args[@]}" "${objects[@]}" \
     qcom/sm6225-xiaomi-tapas-ram.dtb qcom/sm6225-xiaomi-topaz-ram.dtb
-python3 -B "$kit/verify_bringup.py" "$out" | tee "$lab/objects.txt"
-if [[ ${3:-objects} == image ]]; then
+python3 -B "$kit/verify_bringup.py" "$out" "${check[@]}" | tee "$lab/objects.txt"
+if [[ ${3:-objects} != objects ]]; then
     make "${make_args[@]}" Image
-    python3 -B "$kit/verify_bringup.py" "$out" --image | tee "$lab/image.txt"
+    python3 -B "$kit/verify_bringup.py" "$out" "${check[@]}" --image | tee "$lab/image.txt"
 fi
 echo 'Experimental ACK only. No Kleaf, ABI certification, phone boot or storage test.'
