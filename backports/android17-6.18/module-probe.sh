@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# Diagnostic only. The four drivers are already built into the tested kernel.
+# Diagnostic only. These drivers are already built into the tested kernel.
 set -euo pipefail
 [[ $# == 3 ]] || { echo 'usage: bash module-probe.sh common out /new/modules' >&2; exit 2; }
 src=$(realpath -e -- "$1")
@@ -12,8 +12,12 @@ mkdir -- "$lab"
 export ARCH=arm64 LLVM=1
 make -C "$src" O="$out" -j"${JOBS:-2}" modules_prepare
 cd "$lab"
-for f in drivers/pinctrl/qcom/pinctrl-sm6225.c drivers/clk/qcom/gcc-sm6225.c \
-         drivers/phy/qualcomm/phy-qcom-qmp-ufs.c drivers/input/touchscreen/edt-ft5x06.c; do
+sources=(drivers/pinctrl/qcom/pinctrl-sm6225.c drivers/clk/qcom/gcc-sm6225.c \
+         drivers/phy/qualcomm/phy-qcom-qmp-ufs.c drivers/input/touchscreen/edt-ft5x06.c)
+if grep -qx CONFIG_DRM_PANEL_XIAOMI_M7_38_0C_0A=y "$out/.config"; then
+    sources+=(drivers/clk/qcom/{dispcc,gpucc}-sm6225.c drivers/gpu/drm/panel/panel-xiaomi-m7-38-0c-0a.c)
+fi
+for f in "${sources[@]}"; do
     cp "$src/$f" .
     printf 'obj-m += %s.o\n' "$(basename "$f" .c)" >> Kbuild
     printf 'CFLAGS_%s.o += -I$(srctree)/%s\n' "$(basename "$f" .c)" "$(dirname "$f")" >> Kbuild

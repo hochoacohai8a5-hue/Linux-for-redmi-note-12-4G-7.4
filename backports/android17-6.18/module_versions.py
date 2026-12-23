@@ -36,7 +36,10 @@ def main():
     symbols = {r[1]: int(r[0],16) for line in (a.out/'vmlinux.symvers').read_text().splitlines()
                if len(r := line.split()) >= 3}
     distinct = set()
-    for driver in ('pinctrl-sm6225','gcc-sm6225','phy-qcom-qmp-ufs','edt-ft5x06'):
+    drivers = ['pinctrl-sm6225','gcc-sm6225','phy-qcom-qmp-ufs','edt-ft5x06']
+    if 'CONFIG_DRM_PANEL_XIAOMI_M7_38_0C_0A=y' in (a.out/'.config').read_text().splitlines():
+        drivers += ['dispcc-sm6225', 'gpucc-sm6225', 'panel-xiaomi-m7-38-0c-0a']
+    for driver in drivers:
         mod = a.modules/(driver+'.ko')
         with mod.open('rb') as f:
             h = f.read(20)

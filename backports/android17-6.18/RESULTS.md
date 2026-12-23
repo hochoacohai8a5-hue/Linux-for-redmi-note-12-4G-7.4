@@ -1,5 +1,9 @@
 # Trạng thái backport ACK 6.18.39 trên SM6225
 
+Xem [kết quả sau 10 patch](DISPLAY.md) và [log thử driver hiển thị](evidence/display-run.txt). Các số liệu bên dưới thuộc mốc 0001–0006 trước khi thêm DISPCC, GPUCC, DPU, DSI và M7.
+
+## Mốc nền trước khi port màn hình
+
 Ngày kiểm tra 23/12/2026. Kernel nguồn [android17-6.18 tại 2f3e382098ef](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848). Donor [nhánh tích hợp 7.4 tại 4f4db171a200](https://github.com/hochoacohai8a5-hue/Linux-for-redmi-note-12-4G-7.4/tree/4f4db171a2005d7e3078343c7599fce8e6b9d740). Mốc này kiểm tra Kbuild, cấu trúc DTB và userspace tối giản trên máy ảo.
 
 | Bài thử | Kết quả | Phạm vi |

@@ -11,7 +11,7 @@ def main():
     args=parser.parse_args()
     src=args.common.resolve()
     patches=sorted((HERE/'patches').glob('*.patch'))
-    if len(patches)!=6:parser.error('missing or unexpected patch')
+    if [p.name[:5] for p in patches] != [f'{i:04d}-' for i in range(1,11)]:parser.error('missing or unexpected patch')
     r=subprocess.run(['git','-C',str(src),'rev-parse','HEAD'],text=True,capture_output=True)
     head=r.stdout.strip()
     print('Git HEAD',head or '(source subset)')
@@ -21,6 +21,11 @@ def main():
     for line in (HERE/'evidence/sources.tsv').read_text().splitlines()[1:]:
         base,f,sha,url=line.split('\t')
         if base=='ack':indexed[f]=sha
+    for line in (HERE/'evidence/display-sources.tsv').read_text().splitlines()[1:]:
+        path,sha,*_=line.split('\t')
+        if sha!='-':
+            if indexed.get(path,sha)!=sha:parser.error('inconsistent source hash '+path)
+            indexed[path]=sha
     failures=[]
     for path,sha in indexed.items():
         f=src/path
@@ -55,7 +60,8 @@ def main():
                     (root/p).parent.mkdir(parents=True,exist_ok=True)
                     (root/p).write_bytes((src/p).read_bytes())
         subprocess.run(['git','init','-q'],cwd=root,check=True)
-        subprocess.run(['git','apply','--check','--whitespace=error-all',*map(str,patches)],cwd=root,check=True)
+        for patch in patches:
+            subprocess.run(['git','apply','--whitespace=error-all',str(patch)],cwd=root,check=True)
         print('Patch context OK. No source changes. No kernel build or runtime test.')
     if failures or head!=PIN:raise SystemExit(2)
 if __name__=='__main__':main()

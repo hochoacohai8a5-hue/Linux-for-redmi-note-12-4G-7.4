@@ -1,0 +1,146 @@
+ACK kernel/common 2f3e382098ef130bec6414b2defdd53252d32848
+7.4-2026 sm6225-tapas 34e6dce784580873bd55ab101d9e582812566c34
+7.4-2026 sm6225-tapas-experimental 9a550b3ae28f404e3cb7fcfade10fd0c573345e8 (comparison only)
+Debian clang version 19.1.7 (3+b1)
+Debian LLD 19.1.7 (compatible with GNU linkers)
+ARCH=arm64 LLVM=1 Kbuild
+CONFIG_WERROR=y
+CONFIG_MODVERSIONS=y
+CONFIG_GENDWARFKSYMS=y
+CONFIG_DRM_DISPLAY_DSC_HELPER=y
+CONFIG_DRM_MSM=y
+CONFIG_DRM_MSM_DPU=y
+CONFIG_DRM_MSM_DSI_7NM_PHY=y
+CONFIG_DRM_PANEL_XIAOMI_M7_38_0C_0A=y
+CONFIG_SM_DISPCC_6225=y
+CONFIG_SM_GPUCC_6225=y
+CONFIG_DEBUG_INFO_DWARF5=y
+
+Fresh worktree: build-smoke.sh display-objects
+10 patches applied with git apply --index --whitespace=error-all in order.
+git diff --cached --check PASS
+git write-tree 8bc52bca9ab0d7695e54d4f6e9ec1e498a0256e9
+Compared 44 changed files and .config against the incremental Image worktree: identical.
+Kconfig PASS 90 requirements including disabled options
+ELF PASS 19 AArch64 objects
+sm6225-xiaomi-tapas-ram.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+tapas display graph PASS (static only)
+sm6225-xiaomi-tapas-display-lab.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+sm6225-xiaomi-topaz-ram.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+topaz display graph PASS (static only)
+sm6225-xiaomi-topaz-display-lab.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+
+Incremental Image: verify_bringup.py --dwarf --display --image
+Kconfig PASS 90 requirements including disabled options
+a5f81f1bf07130ec642854ef95481d29dc5bc214cffafa31190a9a9faafa5a29 .config 246821
+dd81cc0d32d658f8d475697fdead5b2b9706d68d048a5f6110fe0dd6d014501e pinctrl-sm6225.o 197552
+643e15e9cceb1410be238d271ba4a73a8638a470aabe91b358f8684f7b72aab1 clk-alpha-pll.o 161624
+031f691e261ab9f17830abc2732934a2d9eb3bf88f3c8ec6f46af3a9e3a5332d gcc-sm6225.o 242176
+d6987f2d7cc6fb79d5f11311dcd5f99a39cd881e28b395673dec5425feacd86c phy-qcom-qmp-ufs.o 270080
+72601daa53425acfefa9bf556e9d394225e6d104de48174d3459dced849b1a8f edt-ft5x06.o 248872
+a09fa73cc1d30376b22a0e86ae25fd389562132c3be7b6c227a16c0ca3a48741 ufs-qcom.o 329352
+c6b918db2119c7c131c1b3eb2f226257faba5631331d044564b5413426b668c5 ice.o 173776
+a8f669a9991e49fe52bbedba8fcde26143054986ad6cc36a4ef1ba523e06b1c9 dwc3-qcom-legacy.o 237960
+6a7608326a1a6dad4387ac256b865683ac2db6887277f0ac1263b54a4fe2a273 sm6115.o 152424
+3e101d751c0242ffe7d484ca681b552be8c91fc17f82acdcd5ab352bcc051cf3 dispcc-sm6225.o 144128
+f3670e8798c27a1764067ee303afe753523b3d83d00c8feb6eb47b3a39b21fcf gpucc-sm6225.o 142352
+545428e08278a21ca994cbe77c3dabc2b108fd437e67e1d6de8032d11676e6a3 panel-xiaomi-m7-38-0c-0a.o 207952
+5cc397d5e754a0bb7f07be044678482b1073198c12036db3302b6dc1746d9bcb msm_mdss.o 198816
+c9ffcc88849c0e50aa398983d9a8e9ac5886d407c08ac666da773cff71c70729 dpu_hw_catalog.o 156152
+8274a77e7ea1e32e7e527ce4f355e3b49b3e79a2d050adc12be00da531118a3d dpu_kms.o 810536
+0d1868b9fd8b43bd1dc4b64d841a5de41059638a4fec762233974527672168fa dpu_core_perf.o 263496
+f98f39f8c669a5658b553746df0c6acadb2dce7d576baafec52547685000342f dsi_phy.o 248824
+0ccb5891f06507af88537275550bcefce0f268b7e5fc01e2558a114712b200a8 dsi_phy_7nm.o 207616
+8ae48f56dfef4f320f3527290b9752c905182e1be1f2493b9ceb0316cf66cd6a a6xx_catalog.o 240016
+ELF PASS 19 AArch64 objects
+sm6225-xiaomi-tapas-ram.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2bdd0cc08596a3a2db2c720d7df4ddb45af682cc95bdf1e59ae705417005e357 sm6225-xiaomi-tapas-ram.dtb 64782
+tapas display graph PASS (static only)
+sm6225-xiaomi-tapas-display-lab.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+3ba9fcbf04e13b29282ebc264bd022fb2cfb5e41c2aed3dcbe58488b58371116 sm6225-xiaomi-tapas-display-lab.dtb 65245
+sm6225-xiaomi-topaz-ram.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2b30327acb2342566a141028b0f963bfb38dc68f9e6c22e352276f5715c5dce0 sm6225-xiaomi-topaz-ram.dtb 64786
+topaz display graph PASS (static only)
+sm6225-xiaomi-topaz-display-lab.dtb DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+97123f6e2b58e9afd87bc2a1afebd4349897b20cad94882b0a92f5877e09f09a sm6225-xiaomi-topaz-display-lab.dtb 65249
+Display/GPU link PASS (six symbols)
+Image PASS, text_offset 0x0 image_size 0x25e0000 flags 0xa
+91bef06189e086371d5b2c30256ff79c3b7051df8a1cc0a5c1cd10d04a7a9914 Image 39000576
+cpufreq_frequency_table_verify 0x247df09f
+inet_rcv_saddr_equal 0x722369bc
+inet_sk_get_local_port_range 0xf42d668a
+inet_csk_get_port 0xa6d1a538
+Zero CRC exports 0
+
+Virtual machines (QEMU virt DT, not handset DT)
+d949929ea0674c81a09da090c71ae79263649e83cc2fed58a1cdef789e17304f  init
+e4e24c253fc64c001c70513253a277dd925abce9b488b296aca67c1da67b6d60  initramfs.cpio.gz
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+PASS direct
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS
+virt-only.bin: 41099264 bytes (kernel 39000576, in memory 39714816; dtb 7968)
+PASS shim
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS
+
+Host regression tests: test_display.py
+test_read_write_dcs_errors (__main__.Backlight.test_read_write_dcs_errors) ... ok
+test_broken_return_path (__main__.Wiring.test_broken_return_path) ... ok
+test_lane_swap (__main__.Wiring.test_lane_swap) ... ok
+test_missing_rail (__main__.Wiring.test_missing_rail) ... ok
+test_storage_enabled (__main__.Wiring.test_storage_enabled) ... ok
+test_valid_boards (__main__.Wiring.test_valid_boards) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.486s
+
+OK
+
+Probe modules: vmlinux.symvers as KBUILD_EXTRA_SYMBOLS, no in-tree Module.symvers.
+pinctrl-sm6225.ko: 3 imports, 4 version records match local vmlinux
+  outside qcom source list: msm_pinctrl_probe
+  outside union of literal source lists: msm_pinctrl_probe
+gcc-sm6225.ko: 21 imports, 22 version records match local vmlinux
+  outside qcom source list: clk_alpha_pll_fixed_trion_ops, clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_fabia_ops, clk_alpha_pll_postdiv_lucid_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_floor_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_regmap_div_ro_ops, clk_regmap_mux_closest_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe, qcom_cc_register_rcg_dfs
+  outside union of literal source lists: clk_alpha_pll_fixed_trion_ops, clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_fabia_ops, clk_alpha_pll_postdiv_lucid_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_floor_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_regmap_div_ro_ops, clk_regmap_mux_closest_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe, qcom_cc_register_rcg_dfs
+phy-qcom-qmp-ufs.ko: 40 imports, 41 version records match local vmlinux
+  outside qcom source list: __clk_hw_register_fixed_rate, __stack_chk_guard, __tracepoint_rwmmio_post_read, __tracepoint_rwmmio_post_write, __tracepoint_rwmmio_read, __tracepoint_rwmmio_write, devm_regulator_bulk_get_const, of_clk_hw_onecell_get
+  outside union of literal source lists: __stack_chk_guard
+edt-ft5x06.ko: 66 imports, 67 version records match local vmlinux
+  outside qcom source list: __arch_copy_to_user, __regmap_init_i2c, __stack_chk_guard, debugfs_create_file_full, i2c_client_get_device_id, mem_alloc_profiling_key, regmap_exit, touchscreen_parse_properties, touchscreen_report_pos, validate_usercopy_range
+  outside union of literal source lists: __stack_chk_guard
+dispcc-sm6225.ko: 14 imports, 15 version records match local vmlinux
+  outside qcom source list: clk_alpha_pll_lucid_ops, clk_alpha_pll_regs, clk_branch2_ops, clk_byte2_ops, clk_pixel_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_trion_pll_configure, qcom_cc_map, qcom_cc_really_probe
+  outside union of literal source lists: clk_alpha_pll_lucid_ops, clk_alpha_pll_regs, clk_branch2_ops, clk_byte2_ops, clk_pixel_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_trion_pll_configure, qcom_cc_map, qcom_cc_really_probe
+gpucc-sm6225.ko: 13 imports, 14 version records match local vmlinux
+  outside qcom source list: clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_ro_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe
+  outside union of literal source lists: clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_ro_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe
+panel-xiaomi-m7-38-0c-0a.ko: 30 imports, 31 version records match local vmlinux
+  outside qcom source list: __devm_drm_panel_alloc, __stack_chk_guard, drm_connector_helper_get_modes_fixed, drm_dsc_pps_payload_pack, mipi_dsi_attach, mipi_dsi_compression_mode, mipi_dsi_dcs_enter_sleep_mode_multi, mipi_dsi_dcs_exit_sleep_mode_multi, mipi_dsi_dcs_get_display_brightness_large, mipi_dsi_dcs_set_display_brightness_large, mipi_dsi_dcs_set_display_off_multi, mipi_dsi_dcs_set_display_on_multi, mipi_dsi_dcs_write_buffer_multi, mipi_dsi_detach, mipi_dsi_driver_register_full, mipi_dsi_driver_unregister, mipi_dsi_picture_parameter_set
+  outside union of literal source lists: __stack_chk_guard, drm_connector_helper_get_modes_fixed, drm_dsc_pps_payload_pack, mipi_dsi_dcs_get_display_brightness_large
+Distinct imports 142
+Distinct outside literal source lists 26
+Source membership is not an ABI check or a release allowlist. Do not install these probes.
+
+checkpatch.pl --no-tree --no-signoff --terse (experimental patches)
+0007-sm6225-display-gpu-clocks.patch:2: WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+0007-sm6225-display-gpu-clocks.patch:123: WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+0007-sm6225-display-gpu-clocks.patch:131: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
+0007-sm6225-display-gpu-clocks.patch:145: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
+total: 0 errors, 4 warnings, 1211 lines checked
+0008-sm6225-dpu-dsi-adreno.patch:34: WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+0008-sm6225-dpu-dsi-adreno.patch:121: WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+total: 0 errors, 2 warnings, 431 lines checked
+0009-xiaomi-m7-panel.patch:2: WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+0009-xiaomi-m7-panel.patch:80: WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+0009-xiaomi-m7-panel.patch:88: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
+total: 0 errors, 3 warnings, 474 lines checked
+0010-sm6225-display-lab.patch:16: WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+total: 0 errors, 1 warnings, 84 lines checked

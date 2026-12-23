@@ -1,0 +1,107 @@
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index a3a5de99f..811881b51 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -268,7 +268,9 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm6115p-lenovo-j606f.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-sony-xperia-seine-pdx201.dtb
+ dtb-$(CONFIG_ARCH_QCOM) += sm6125-xiaomi-ginkgo.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-laurel-sprout.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm6225-xiaomi-tapas-display-lab.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6225-xiaomi-tapas-ram.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm6225-xiaomi-topaz-display-lab.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6225-xiaomi-topaz-ram.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6350-sony-xperia-lena-pdx213.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6375-sony-xperia-murray-pdx225.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm6225-xiaomi-display-lab.dtsi b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-display-lab.dtsi
+new file mode 100644
+index 000000000..575c56ab8
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-display-lab.dtsi
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
++/*
++ * Copyright (c) 2026, onurbuber@engineer.com
++ *
++ * M7 panel wiring from the SM6225 tapas tree. Never drive the inherited
++ * simple framebuffer and the native DSI path at the same time here.
++ */
++
++&dispcc {
++	status = "okay";
++};
++
++&framebuffer0 {
++	status = "disabled";
++};
++
++&mdss {
++	status = "okay";
++};
++
++&mdss_dsi0 {
++	status = "okay";
++	vdda-supply = <&pm6125_l18>;
++
++	panel@0 {
++		compatible = "xiaomi,m7-38-0c-0a";
++		reg = <0>;
++
++		vddio-supply = <&pm6125_l9>;
++
++		/* Reset is active-high on TLMM 82, enable on PM6125 GPIO 9 */
++		reset-gpios = <&tlmm 82 GPIO_ACTIVE_HIGH>;
++		enable-gpios = <&pm6125_gpios 9 GPIO_ACTIVE_HIGH>;
++
++		pinctrl-names = "default";
++		pinctrl-0 = <&te_active>;
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&mdss_dsi0_out>;
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	data-lanes = <0 1 2 3>;
++	remote-endpoint = <&panel_in>;
++};
++
++&mdss_dsi0_phy {
++	compatible = "qcom,sm6225-dsi-phy-7nm";
++	status = "okay";
++};
++
++&tlmm {
++	/* Match ngpios, including UFS_RESET. Do not enable the UFS host. */
++	gpio-ranges = <&tlmm 0 0 114>;
++
++	te_active: te-active-state {
++		pins = "gpio81";
++		function = "mdp_vsync";
++		bias-disable;
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm6225-xiaomi-tapas-display-lab.dts b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-tapas-display-lab.dts
+new file mode 100644
+index 000000000..e68f8152e
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-tapas-display-lab.dts
+@@ -0,0 +1,5 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
++
++/* Offline display integration target. Loader memory fixup is still mandatory. */
++#include "sm6225-xiaomi-tapas-ram.dts"
++#include "sm6225-xiaomi-display-lab.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/sm6225-xiaomi-topaz-display-lab.dts b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-topaz-display-lab.dts
+new file mode 100644
+index 000000000..4cffdd6bc
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm6225-xiaomi-topaz-display-lab.dts
+@@ -0,0 +1,5 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
++
++/* Offline display integration target. Loader memory fixup is still mandatory. */
++#include "sm6225-xiaomi-topaz-ram.dts"
++#include "sm6225-xiaomi-display-lab.dtsi"
