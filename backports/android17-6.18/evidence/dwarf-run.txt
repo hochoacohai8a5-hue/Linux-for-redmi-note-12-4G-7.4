@@ -1,0 +1,49 @@
+ACK 2f3e382098ef130bec6414b2defdd53252d32848
+Debian clang version 19.1.7 (3+b1)
+Debian LLD 19.1.7 (compatible with GNU linkers)
+ARCH=arm64 LLVM=1
+CONFIG_WERROR=y
+CONFIG_ARM64_4K_PAGES=y
+CONFIG_MODVERSIONS=y
+CONFIG_GENDWARFKSYMS=y
+CONFIG_DEBUG_INFO_DWARF5=y
+Kconfig PASS 80 requirements including disabled options
+e9c34a57da6128f8d80bc5aa14f93c617e641db9c952b4f7495ed99da0c296e3 .config 245975
+dd81cc0d32d658f8d475697fdead5b2b9706d68d048a5f6110fe0dd6d014501e pinctrl-sm6225.o 197552
+643e15e9cceb1410be238d271ba4a73a8638a470aabe91b358f8684f7b72aab1 clk-alpha-pll.o 161624
+031f691e261ab9f17830abc2732934a2d9eb3bf88f3c8ec6f46af3a9e3a5332d gcc-sm6225.o 242176
+d6987f2d7cc6fb79d5f11311dcd5f99a39cd881e28b395673dec5425feacd86c phy-qcom-qmp-ufs.o 270080
+72601daa53425acfefa9bf556e9d394225e6d104de48174d3459dced849b1a8f edt-ft5x06.o 248872
+a09fa73cc1d30376b22a0e86ae25fd389562132c3be7b6c227a16c0ca3a48741 ufs-qcom.o 329352
+c6b918db2119c7c131c1b3eb2f226257faba5631331d044564b5413426b668c5 ice.o 173776
+a8f669a9991e49fe52bbedba8fcde26143054986ad6cc36a4ef1ba523e06b1c9 dwc3-qcom-legacy.o 237960
+6a7608326a1a6dad4387ac256b865683ac2db6887277f0ac1263b54a4fe2a273 sm6115.o 152424
+ELF PASS 9 AArch64 objects
+tapas DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2bdd0cc08596a3a2db2c720d7df4ddb45af682cc95bdf1e59ae705417005e357 sm6225-xiaomi-tapas-ram.dtb 64782
+topaz DT PASS; RAM size is zero by design. DO NOT BOOT without fixups.
+2b30327acb2342566a141028b0f963bfb38dc68f9e6c22e352276f5715c5dce0 sm6225-xiaomi-topaz-ram.dtb 64786
+Image PASS, text_offset 0x0 image_size 0x2460000 flags 0xa
+c2160458183136dbc79f41bafd9139acde2f0e3e9d41c88e2066907c7dc782cc Image 37415424
+cpufreq_frequency_table_verify 0x247df09f
+inet_rcv_saddr_equal 0x722369bc
+inet_sk_get_local_port_range 0xf42d668a
+inet_csk_get_port 0xa6d1a538
+Zero CRC exports 0
+vmlinux.symvers lines 17666
+d949929ea0674c81a09da090c71ae79263649e83cc2fed58a1cdef789e17304f  init
+e4e24c253fc64c001c70513253a277dd925abce9b488b296aca67c1da67b6d60  initramfs.cpio.gz
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+PASS direct
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS
+virt-only.bin: 39514112 bytes (kernel 37415424, in memory 38141952; dtb 7968)
+PASS shim
+ACK618 RAM PID1
+kernel=6.18.39-4k-g2f3e382098ef-dirty machine=aarch64
+board=linux,dummy-virt
+UDC count=0 scan_error=0
+ACK618 QEMU PID1 PASS

@@ -12,6 +12,17 @@ Ngày kiểm tra 23/12/2026. Kernel nguồn [android17-6.18 tại 2f3e382098ef](
 | Handoff trên máy | Chưa đạt | Chưa có FDT đã được ABL sửa, địa chỉ tải đã đo và cơ chế bàn giao dựa trên dữ liệu máy |
 | GKI và Android | Chưa đạt | Chưa build Kleaf, chưa so KMI với bản phát hành, chưa boot Android 17 hay chạy TWRP |
 
+## Kết quả bản dùng DWARF5
+
+[Bản dwarf-image](evidence/dwarf-run.txt) đạt 80 điều kiện cấu hình. Cả 17.666 dòng trong vmlinux.symvers có CRC khác 0. Bốn cảnh báo modpost của bản nhẹ đã hết khi bật lại DWARF5 và GENDWARFKSYMS. Bản này cũng khởi động tới PID 1 trực tiếp và qua shim trên QEMU. Cả hai bản dùng Clang 19.1.7, giữ WERROR, tắt Rust và BTF. Dùng bản DWARF5 cho lần thử tiếp theo trên host. Chưa có kết quả build bằng toolchain phát hành ACK.
+
+| Export | CRC bản nhẹ | CRC DWARF5 |
+|---|---|---|
+| cpufreq_frequency_table_verify | 0 | 0x247df09f |
+| inet_rcv_saddr_equal | 0 | 0x722369bc |
+| inet_sk_get_local_port_range | 0 | 0xf42d668a |
+| inet_csk_get_port | 0 | 0xa6d1a538 |
+
 ## Hai vấn đề phát hiện lúc build
 
 **Phiên bản symbol.** Cấu hình nhẹ tắt debug info làm Kconfig dùng `GENKSYMS`. modpost báo không tạo phiên bản cho bốn export. `inet_csk_get_port` nằm trong [danh sách Qualcomm](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848/gki/aarch64/symbols/qcom). `dwarf-image` dùng [DWARF module versioning](https://docs.kernel.org/kbuild/gendwarfksyms.html) theo gki_defconfig. Có CRC vẫn cần đối chiếu KMI phát hành và build lại module riêng cho 6.18. Không chuyển .ko từ 5.15.
@@ -39,6 +50,23 @@ Ngày kiểm tra 23/12/2026. Kernel nguồn [android17-6.18 tại 2f3e382098ef](
 | Venus | 3 | Kiểm tra compatible và số stream ID IOMMU, không tự thêm stream để qua schema |
 
 Chạy `bash check-bindings.sh COMMON OUT THU_MUC_MOI` trên checkout đã áp dụng patch và đã build DTB. Script trả mã 1 khi còn chẩn đoán. Đọc cả schema.log và results.log. Mã thoát thành công của riêng dt-validate chưa đủ để kết luận.
+
+## Thử biên dịch bốn driver ở dạng module ngoài cây
+
+Sau khi build Image, chạy `bash module-probe.sh COMMON OUT THU_MUC_MOI` từ thư mục kit. Mục tiêu là liệt kê phụ thuộc của cùng mã nguồn khi biên dịch với `-DMODULE`. Không chạy insmod, modprobe hay modules_install. Bốn driver đã nằm sẵn trong Image. Nạp lại các bản này sẽ gây xung đột.
+
+Bài thử chỉ có bảng export của vmlinux. Kbuild báo thiếu `Module.symvers` tổng khi chưa build toàn bộ module in-tree. Script truyền `vmlinux.symvers` qua `KBUILD_EXTRA_SYMBOLS` và kiểm tra trực tiếp phần `__versions` của từng ELF với CRC do bản kernel đó cung cấp. Không hạ lỗi unresolved symbol thành cảnh báo. Không sử dụng kết quả này như chứng nhận KMI của Google.
+
+| Driver | Số import ngoài module | Bản ghi phiên bản gồm cả module_layout |
+|---|---:|---:|
+| pinctrl-sm6225 | 3 | 4 |
+| gcc-sm6225 | 21 | 22 |
+| phy-qcom-qmp-ufs | 40 | 41 |
+| edt-ft5x06 | 66 | 67 |
+
+Hai cấu hình cho [cùng kết quả](evidence/module-probe.txt) về tên import và số bản ghi khớp với từng vmlinux. Có 119 tên import khác nhau, 20 tên không xuất hiện trực tiếp khi hợp các file dưới [gki/aarch64/symbols](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848/gki/aarch64/symbols). Trong số đó có `msm_pinctrl_probe`, 18 symbol từ các phụ thuộc clock của GCC và `__stack_chk_guard`. Danh sách này chỉ là phép so khớp tên tĩnh. Cần phân biệt symbol do các module vendor khác cung cấp, symbol từ vmlinux, phần phụ thuộc do toolchain tạo và KMI thực của bản phát hành. Không đề xuất thêm hàng loạt symbol vào GKI.
+
+Bước phù hợp cho đường GKI là kiểm tra tập module cung cấp pinctrl-msm, qcom clock common và PLL, thứ tự nạp ở ramdisk và symbol còn lại với toolchain ACK. Kiểm tra độc lập patch PLL vì nó thay đổi driver dùng chung cho các SoC khác.
 
 ## Trước khi thử máy
 

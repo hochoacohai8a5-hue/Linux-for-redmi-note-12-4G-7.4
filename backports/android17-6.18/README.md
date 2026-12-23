@@ -4,6 +4,8 @@ Nhánh chứa bộ **patch cho ACK**, thư mục gốc repo vẫn là donor Linu
 
 **Đã liên kết kernel và vào PID 1 trên QEMU trực tiếp và qua shim.** Xem [kết quả và giới hạn](RESULTS.md) cùng [cách chạy lại QEMU](ram/README.md). Chưa boot điện thoại. Sáu patch áp dụng sạch lên commit `2f3e382098ef130bec6414b2defdd53252d32848`. Script đã chạy lại trong worktree mới. Có 79 điều kiện Kconfig đạt, 9 object ELF AArch64 và hai DTB qua kiểm tra thuộc tính. Xem [log kiểm tra](evidence/kbuild-objects.txt) và [đánh giá ban đầu](tapas-ack618-audit-vi.md). Những nhận xét về năm patch chưa biên dịch trong bản đánh giá mô tả đợt đầu.
 
+**Bản dùng để thử tiếp trên host là [dwarf-image](evidence/dwarf-run.txt).** Bản này đạt 80 điều kiện cấu hình, không còn export có CRC bằng 0. Đã chạy QEMU cả hai đường. Bốn .ko thử nghiệm chỉ dùng để [kiểm tra phụ thuộc](evidence/module-probe.txt) so với vmlinux cục bộ. Không cài chúng lên thiết bị.
+
 ### Build thử trên Linux
 
 Cần Git, Bash, Python 3.10+, GNU Make, Clang/LLVM và LLD, flex, bison, m4, bc, headers OpenSSL và libelf, cùng fdtget từ device-tree-compiler. Dùng checkout sạch của kernel/common bên ngoài repo này. Thư mục đích mới, không có khoảng trắng. Chạy từ thư mục chứa README này.
@@ -14,9 +16,10 @@ git init "$HOME/ack618/common"
 git -C "$HOME/ack618/common" fetch --depth=1 https://android.googlesource.com/kernel/common 2f3e382098ef130bec6414b2defdd53252d32848
 git -C "$HOME/ack618/common" checkout --detach FETCH_HEAD
 JOBS=4 bash build-smoke.sh "$HOME/ack618/common" "$HOME/ack618/test1" objects
+JOBS=4 bash build-smoke.sh "$HOME/ack618/common" "$HOME/ack618/test-image" dwarf-image
 ```
 
-Để liên kết toàn bộ kernel, thay `objects` bằng `image` cho bản nhẹ hoặc `dwarf-image` cho DWARF5 và gendwarfksyms. Chọn thư mục đích mới mỗi lần. Với `dwarf-image` cần thêm libdw-dev và zlib1g-dev hoặc gói tương đương. Script tạo worktree detached ở `test1/common`, chỉ áp dụng patch ở đó, build vào `test1/out` và lưu kết quả ở `test1/objects.txt`. Giữ worktree để kiểm tra tiếp. Không tự gọi adb hoặc fastboot.
+Lệnh objects kiểm tra nhanh. Lệnh dwarf-image tạo cả kernel, dùng DWARF5 và gendwarfksyms. Có thể chọn image để tái hiện bản nhẹ. Chọn thư mục đích mới mỗi lần. Với `dwarf-image` cần thêm libdw-dev và zlib1g-dev hoặc gói tương đương. Script tạo worktree detached ở `test1/common`, chỉ áp dụng patch ở đó, build vào `test1/out` và lưu kết quả ở `test1/objects.txt`. Bản DWARF5 tạo `test-image/out/arch/arm64/boot/Image` và `test-image/image.txt`. Giữ worktree để kiểm tra tiếp. Không tự gọi adb hoặc fastboot.
 
 Đây là [Kbuild với LLVM](https://docs.kernel.org/kbuild/llvm.html) dùng `gki_defconfig` cộng [fragment](sm6225-bringup.config) trên Debian LLVM 19.1.7. Bản nhẹ tắt Rust, DWARF và BTF, giữ WERROR. Cấu hình `dwarf-image` bật lại DWARF5. Không dùng bản nhẹ cho vendor module vì có 4 export thiếu phiên bản. Một số driver Qualcomm được build thẳng vào kernel. [Toolchain ACK](https://android.googlesource.com/kernel/common/+/2f3e382098ef130bec6414b2defdd53252d32848/build.config.constants) chỉ định r596125 và Rust 1.91.1.p5. Còn cần Kleaf, kiểm tra KMI, module và thử máy. Hash object phụ thuộc đường dẫn build. Không nạp module 5.15 vào bản thử 6.18.
 

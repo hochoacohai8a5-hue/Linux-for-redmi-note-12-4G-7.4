@@ -1,0 +1,15 @@
+pinctrl-sm6225.ko: 3 imports, 4 version records match local vmlinux
+  outside qcom source list: msm_pinctrl_probe
+  outside union of literal source lists: msm_pinctrl_probe
+gcc-sm6225.ko: 21 imports, 22 version records match local vmlinux
+  outside qcom source list: clk_alpha_pll_fixed_trion_ops, clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_fabia_ops, clk_alpha_pll_postdiv_lucid_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_floor_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_regmap_div_ro_ops, clk_regmap_mux_closest_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe, qcom_cc_register_rcg_dfs
+  outside union of literal source lists: clk_alpha_pll_fixed_trion_ops, clk_alpha_pll_lucid_ops, clk_alpha_pll_postdiv_fabia_ops, clk_alpha_pll_postdiv_lucid_ops, clk_alpha_pll_regs, clk_alpha_pll_zonda_ops, clk_branch2_ops, clk_rcg2_floor_ops, clk_rcg2_ops, clk_rcg2_shared_ops, clk_regmap_div_ops, clk_regmap_div_ro_ops, clk_regmap_mux_closest_ops, clk_trion_pll_configure, clk_zonda_pll_configure, qcom_cc_map, qcom_cc_really_probe, qcom_cc_register_rcg_dfs
+phy-qcom-qmp-ufs.ko: 40 imports, 41 version records match local vmlinux
+  outside qcom source list: __clk_hw_register_fixed_rate, __stack_chk_guard, __tracepoint_rwmmio_post_read, __tracepoint_rwmmio_post_write, __tracepoint_rwmmio_read, __tracepoint_rwmmio_write, devm_regulator_bulk_get_const, of_clk_hw_onecell_get
+  outside union of literal source lists: __stack_chk_guard
+edt-ft5x06.ko: 66 imports, 67 version records match local vmlinux
+  outside qcom source list: __arch_copy_to_user, __regmap_init_i2c, __stack_chk_guard, debugfs_create_file_full, i2c_client_get_device_id, mem_alloc_profiling_key, regmap_exit, touchscreen_parse_properties, touchscreen_report_pos, validate_usercopy_range
+  outside union of literal source lists: __stack_chk_guard
+Distinct imports 119
+Distinct outside literal source lists 20
+Source membership is not an ABI check or a release allowlist. Do not install these probes.
