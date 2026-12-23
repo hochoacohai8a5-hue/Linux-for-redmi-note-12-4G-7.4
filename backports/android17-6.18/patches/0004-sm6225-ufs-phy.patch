@@ -1,0 +1,34 @@
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-ufs.c b/drivers/phy/qualcomm/phy-qcom-qmp-ufs.c
+index 8af777f..7d1bc0b 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-ufs.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-ufs.c
+@@ -2195,6 +2195,9 @@ static const struct of_device_id qmp_ufs_of_match_table[] = {
+ 	}, {
+ 		.compatible = "qcom,sm6125-qmp-ufs-phy",
+ 		.data = &sm6115_ufsphy_cfg,
++	}, {
++		.compatible = "qcom,sm6225-qmp-ufs-phy",
++		.data = &sm8150_ufsphy_cfg,
+ 	}, {
+ 		.compatible = "qcom,sm6350-qmp-ufs-phy",
+ 		.data = &sdm845_ufsphy_cfg,
+diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+index fba7b25..c7f7a5f 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+@@ -39,6 +39,7 @@ properties:
+           - qcom,sdm845-qmp-ufs-phy
+           - qcom,sm6115-qmp-ufs-phy
+           - qcom,sm6125-qmp-ufs-phy
++          - qcom,sm6225-qmp-ufs-phy
+           - qcom,sm6350-qmp-ufs-phy
+           - qcom,sm7150-qmp-ufs-phy
+           - qcom,sm8150-qmp-ufs-phy
+@@ -107,6 +108,7 @@ allOf:
+               - qcom,sdm845-qmp-ufs-phy
+               - qcom,sm6115-qmp-ufs-phy
+               - qcom,sm6125-qmp-ufs-phy
++              - qcom,sm6225-qmp-ufs-phy
+               - qcom,sm6350-qmp-ufs-phy
+               - qcom,sm7150-qmp-ufs-phy
+               - qcom,sm8150-qmp-ufs-phy

@@ -1,0 +1,8 @@
+test_boot (__main__.Test.test_boot) ... ok
+test_invalid_and_no_overwrite (__main__.Test.test_invalid_and_no_overwrite) ... ok
+test_vendor (__main__.Test.test_vendor) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.116s
+
+OK

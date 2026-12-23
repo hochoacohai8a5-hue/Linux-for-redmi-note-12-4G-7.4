@@ -1,0 +1,9 @@
+Git blob IDs matched: 78
+0001-sm6225-tlmm.patch apply + content OK 4 files
+0002-qcom-pll-review.patch apply + content OK 1 files
+0003-sm6225-gcc.patch apply + content OK 5 files
+0004-sm6225-ufs-phy.patch apply + content OK 2 files
+0005-ft3518-ft3519.patch apply + content OK 2 files
+SoC DTS &gcc identifiers 84 present in GCC binding header
+GCC driver [GCC_*] identifiers 160 present in GCC binding header
+Reverse OK. 14 paths restored. YAML parse only. No DT schema validation, kernel build, KMI verification or hardware test.

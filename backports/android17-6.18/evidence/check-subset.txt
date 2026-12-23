@@ -1,0 +1,4 @@
+Git HEAD (source subset)
+ACK source comparison 47 files, 0 differences
+This is not the pinned checkout. An apply check alone does not prove equivalence.
+Patch context OK. No source changes. No kernel build or runtime test.
